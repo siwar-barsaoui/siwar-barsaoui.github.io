@@ -1,0 +1,425 @@
+
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Siwar Barsaoui | Portfolio — Business Computing | E-Business</title>
+<meta name="description" content="Portfolio de Siwar Barsaoui, étudiante en Business Computing | E-Business à l’ESSECT.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="prog" aria-hidden="true"></div>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="orb o1" aria-hidden="true"></div>
+<div class="orb o2" aria-hidden="true"></div>
+
+<header class="site-header" id="top">
+<div class="container hdr">
+<a href="#home" class="brand" aria-label="Siwar Barsaoui, accueil">SB</a>
+<button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false">☰</button>
+<nav id="mainNav">
+<a href="#formation">Formation</a>
+<a href="#competences">Compétences</a>
+<a href="#projets">Mes projets</a>
+<a href="#certifications">Certifications</a>
+<a href="#langues">Langues</a>
+<a href="#contact">Contact</a>
+</nav>
+</div>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+<div class="container hero-grid">
+<div class="reveal">
+
+<h1>Siwar Barsaoui</h1>
+<p class="role">Étudiante en Business Computing | E-Business</p>
+<p class="slogan">« Analyser les données, comprendre les enjeux et transformer l’information en solutions intelligentes. »</p>
+<p class="intro">Rigoureuse, dotée d’un esprit analytique et d’un sens du digital, je m’intéresse à l’analyse des données et à la conception de solutions agiles et structurées.</p>
+
+<div class="actions">
+<a href="#projets" class="btn btn-p">Découvrir mes projets</a>
+<a href="assets/files/CV_Siwar_Barsaoui.pdf" download="CV_Siwar_Barsaoui.pdf" class="btn btn-s">Télécharger mon CV</a>
+</div>
+
+<div class="quick">
+<a href="https://www.linkedin.com/in/barsaoui-siwar" target="_blank" rel="noopener noreferrer">
+<svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.75 9.75h3.8v1.54h.05c.53-1 1.82-2.05 3.75-2.05 4 0 4.75 2.63 4.75 6.05V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.32-1.96 2.69V21h-4z"/></svg>
+LinkedIn</a>
+
+<a href="#contact">
+<svg viewBox="0 0 24 24"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3h15A2.5 2.5 0 0 1 22 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 18.5zm2.3.2 7.7 6.1 7.7-6.1zM20 7.9l-7.4 5.8a1 1 0 0 1-1.2 0L4 7.9v10.6c0 .3.2.5.5.5h15c.3 0 .5-.2.5-.5z"/></svg>
+Me contacter</a>
+</div>
+
+<div class="ide">
+<div class="ide-bar">
+<span class="dots"><i></i><i></i><i></i></span>
+<span class="ide-file" id="ideFile">~/siwar/profil.cs</span>
+<div class="ide-tabs" role="group" aria-label="Langage">
+<button type="button" data-k="cs" class="on">C#</button>
+<button type="button" data-k="sql">SQL</button>
+<button type="button" data-k="html">HTML</button>
+</div>
+</div>
+<pre class="ide-body"><code id="ideCode"></code></pre>
+</div>
+</div>
+
+<div class="reveal">
+<div class="portrait">
+<button class="theme-btn" id="themeBtn" type="button" aria-label="Basculer entre mode clair et mode sombre">
+<svg class="ico-sun" viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM11 1h2v3h-2zM11 20h2v3h-2zM1 11h3v2H1zM20 11h3v2h-3zM4.2 5.6l1.4-1.4 2.1 2.1-1.4 1.4zM16.3 17.7l1.4-1.4 2.1 2.1-1.4 1.4zM17.7 4.2l1.4 1.4-2.1 2.1-1.4-1.4zM5.6 19.8l-1.4-1.4 2.1-2.1 1.4 1.4z"/></svg>
+<svg class="ico-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+<span id="themeLabel">Mode sombre</span>
+</button>
+
+<div class="frame">
+<img src="assets/images/portrait.jpeg" alt="Siwar Barsaoui">
+</div>
+
+<span class="fchip" style="top:92px;left:-18px">SQL</span>
+<span class="fchip" style="top:176px;right:-20px;animation-delay:-2s">C#</span>
+<span class="fchip" style="bottom:128px;left:-22px;animation-delay:-4s">HTML</span>
+<span class="fchip" style="bottom:70px;right:-16px;animation-delay:-1s">PHP</span>
+
+<div class="cap"><span class="mono">Ouverte aux stages &amp; projets Data / Web</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section alt" id="formation">
+<div class="container">
+<div class="sec-head reveal">
+<span class="mono">// 01. FORMATION</span>
+<h2 class="sec-title">Formation</h2>
+<p class="sec-lead">Mon parcours académique.</p>
+</div>
+
+<div class="timeline">
+<div class="t-item reveal">
+<div class="card t-card">
+<span class="mono">2025 – Présent</span>
+<h3>Étudiante en deuxième année en Informatique de Gestion</h3>
+<p class="t-place">École Supérieure des Sciences Économiques et Commerciales de Tunis (ESSECT)</p>
+<p class="t-note">Membre du club Fahmologia – ESSECT : coordination des participants, organisation d’événements et prospection de sponsors.</p>
+</div>
+</div>
+
+<div class="t-item reveal">
+<div class="card t-card">
+<span class="mono">2024 – 2025</span>
+<h3>Baccalauréat en Sciences Expérimentales</h3>
+<p class="t-place">Lycée 2 Mars Mateur</p>
+<p class="t-note">Obtenu avec mention Assez Bien.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section" id="competences">
+<div class="container">
+<div class="sec-head reveal">
+<span class="mono">// 02. COMPÉTENCES</span>
+<h2 class="sec-title">Compétences</h2>
+<p class="sec-lead">Mes compétences techniques, par catégorie.</p>
+</div>
+
+<div class="skills">
+<div class="card skill reveal">
+<div class="sk-ico">{DB}</div>
+<h3>Bases de données</h3>
+<div class="chips"><span>SQL</span><span>MySQL</span><span>Oracle</span></div>
+</div>
+
+<div class="card skill reveal">
+<div class="sk-ico">[■]</div>
+<h3>Bureautique</h3>
+<div class="chips"><span>Excel</span><span>Word</span><span>PowerPoint</span></div>
+</div>
+
+<div class="card skill reveal">
+<div class="sk-ico">&lt;/&gt;</div>
+<h3>Développement Web</h3>
+<div class="chips"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>PHP</span><span>Développement Web</span></div>
+</div>
+
+<div class="card skill reveal">
+<div class="sk-ico">fn()</div>
+<h3>Programmation</h3>
+<div class="chips"><span>C#</span><span>C</span><span>Java</span><span>POO</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section alt" id="projets">
+<div class="container">
+<div class="sec-head reveal">
+<span class="mono">// 03. PROJETS</span>
+<h2 class="sec-title">Mes projets</h2>
+<p class="sec-lead">Réalisations académiques et concept de plateforme.</p>
+</div>
+
+<div class="projects">
+
+<article class="card proj reveal">
+<div class="p-top">
+<span class="mono">01 / E-COMMERCE &amp; IA</span>
+<span class="pill">Projet académique</span>
+</div>
+<div class="p-vis">
+<div class="mock">
+<div class="mock-bar"><i></i><i></i><i></i></div>
+<div class="mock-c">
+<span class="m-brand">SKINORA</span>
+<span class="m-sub">Soins dermatologiques · Assistant IA</span>
+<div class="m-chips"><span>Routine</span><span>Chatbot IA</span><span>Catalogue</span></div>
+</div>
+</div>
+</div>
+<div class="p-body">
+<h3>SKINORA</h3>
+<p>Plateforme e-commerce de soins dermatologiques intégrant un chatbot intelligent basé sur l’intelligence artificielle, qui oriente les utilisateurs selon leurs besoins cutanés.</p>
+<div class="chips"><span>E-commerce</span><span>Chatbot IA</span><span>Web</span></div>
+</div>
+</article>
+
+<article class="card proj reveal">
+<div class="p-top">
+<span class="mono">02 / SYSTÈMES &amp; C</span>
+<span class="pill">Projet en binôme</span>
+</div>
+<div class="p-vis">
+<div class="mock">
+<div class="mock-bar"><i></i><i></i><i></i></div>
+<div class="mock-c code">
+<div><b>#include</b> &lt;stdio.h&gt;</div>
+<div><u>struct</u> Task { <b>int</b> id; ... };</div>
+<div>manage_workshop_tasks();</div>
+</div>
+</div>
+</div>
+<div class="p-body">
+<h3>Gestion des tâches d’un atelier</h3>
+<p>Application développée en langage C dans le cadre d’un travail en binôme, dédiée à la structuration des données et au suivi des tâches d’un atelier.</p>
+<div class="chips"><span>Langage C</span><span>Structures de données</span><span>Binôme</span></div>
+</div>
+</article>
+
+<article class="card proj reveal">
+<div class="p-top">
+<span class="mono">03 / CONCEPT IA</span>
+<span class="pill">Concept · En conception</span>
+</div>
+<div class="p-vis">
+<div class="mock">
+<div class="mock-bar"><i></i><i></i><i></i></div>
+<div class="mock-c">
+<span class="m-brand">CoqLink</span>
+<span class="m-sub">Matching bidirectionnel</span>
+<div class="m-chips"><span>Type &amp; quantité</span><span>Qualité &amp; prix</span><span>Localisation</span></div>
+</div>
+</div>
+</div>
+<div class="p-body">
+<h3>CoqLink</h3>
+<p>Concept de plateforme intelligente qui met en relation les fournisseurs de coques de fruits secs et les entreprises industrielles tunisiennes. Idée académique au stade de conception, non encore développée.</p>
+<div class="chips"><span>Matching IA</span><span>B2B industriel</span><span>Concept</span></div>
+</div>
+</article>
+
+</div>
+</div>
+</section>
+
+<section class="section" id="certifications">
+<div class="container">
+<div class="sec-head reveal">
+<span class="mono">// 04. CERTIFICATIONS</span>
+<h2 class="sec-title">Certifications et attestations</h2>
+<p class="sec-lead">Cliquez sur une carte pour afficher le certificat en grand.</p>
+</div>
+
+<div class="certs">
+
+<figure class="card cert reveal" data-src="assets/images/certificates/hcf.jpeg" data-t="Hedera Certified Foundation (HCF)">
+<div class="c-img">
+<img src="assets/images/certificates/hcf.jpeg" alt="Hedera Certified Foundation (HCF)">
+<span class="zoom">Agrandir</span>
+</div>
+<figcaption class="c-info">
+<h3>Hedera Certified Foundation (HCF)</h3>
+<p class="c-org">The Hashgraph Association · Built on Hedera</p>
+<span class="mono">29-NOV-2026</span>
+</figcaption>
+</figure>
+
+<figure class="card cert reveal" data-src="assets/images/certificates/hbf.jpeg" data-t="Hedera Business Foundation (HBF)">
+<div class="c-img">
+<img src="assets/images/certificates/hbf.jpeg" alt="Hedera Business Foundation (HBF)">
+<span class="zoom">Agrandir</span>
+</div>
+<figcaption class="c-info">
+<h3>Hedera Business Foundation (HBF)</h3>
+<p class="c-org">The Hashgraph Association · Built on Hedera</p>
+<span class="mono">29-NOV-2026</span>
+</figcaption>
+</figure>
+
+<figure class="card cert reveal" data-src="assets/images/certificates/hcda.jpeg" data-t="Hedera Certified Developer Associate (HCDA)">
+<div class="c-img">
+<img src="assets/images/certificates/hcda.jpeg" alt="Hedera Certified Developer Associate (HCDA)">
+<span class="zoom">Agrandir</span>
+</div>
+<figcaption class="c-info">
+<h3>Hedera Certified Developer Associate (HCDA)</h3>
+<p class="c-org">The Hashgraph Association · Built on Hedera</p>
+<span class="mono">30-NOV-2026</span>
+</figcaption>
+</figure>
+
+<figure class="card cert reveal" data-src="assets/images/certificates/digital-minds-participation.jpeg" data-t="Certificat de Participation – Digital Minds">
+<div class="c-img">
+<img src="assets/images/certificates/digital-minds-participation.jpeg" alt="Certificat de Participation – Digital Minds">
+<span class="zoom">Agrandir</span>
+</div>
+<figcaption class="c-info">
+<h3>Certificat de Participation – Digital Minds</h3>
+<p class="c-org">Fahmologia ESSECT</p>
+<span class="mono">3 décembre 2025</span>
+</figcaption>
+</figure>
+
+<figure class="card cert reveal" data-src="assets/images/certificates/digital-minds-organisation.jpeg" data-t="Certificat d’Organisation – Digital Minds">
+<div class="c-img">
+<img src="assets/images/certificates/digital-minds-organisation.jpeg" alt="Certificat d’Organisation – Digital Minds">
+<span class="zoom">Agrandir</span>
+</div>
+<figcaption class="c-info">
+<h3>Certificat d’Organisation – Digital Minds</h3>
+<p class="c-org">Fahmologia ESSECT</p>
+<span class="mono">3 décembre 2025</span>
+</figcaption>
+</figure>
+
+<figure class="card cert reveal" data-src="assets/images/certificates/fahmologia-reconnaissance.jpeg" data-t="Certificat de Reconnaissance – Fahmologia">
+<div class="c-img">
+<img src="assets/images/certificates/fahmologia-reconnaissance.jpeg" alt="Certificat de Reconnaissance – Fahmologia">
+<span class="zoom">Agrandir</span>
+</div>
+<figcaption class="c-info">
+<h3>Certificat de Reconnaissance – Fahmologia</h3>
+<p class="c-org">Fahmologia ESSECT</p>
+<span class="mono">Période académique 2025-2026</span>
+</figcaption>
+</figure>
+
+</div>
+</div>
+</section>
+
+<section class="section alt" id="langues">
+<div class="container">
+<div class="sec-head reveal">
+<span class="mono">// 05. LANGUES</span>
+<h2 class="sec-title">Langues</h2>
+</div>
+<div class="langs">
+<div class="card lg reveal"><h3>Arabe</h3></div>
+<div class="card lg reveal"><h3>Français</h3></div>
+<div class="card lg reveal"><h3>Anglais</h3></div>
+</div>
+</div>
+</section>
+
+<section class="section" id="contact">
+<div class="container">
+<div class="sec-head reveal">
+<span class="mono">// 06. CONTACT</span>
+<h2 class="sec-title">Contact</h2>
+<p class="sec-lead">Écrivez-moi pour toute opportunité ou question.</p>
+</div>
+
+<div class="contact-grid">
+
+<a class="card ct reveal" href="mailto:siwarbarsaoui@gmail.com">
+<span class="ci"><svg viewBox="0 0 24 24"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3h15A2.5 2.5 0 0 1 22 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 18.5zm2.3.2 7.7 6.1 7.7-6.1zM20 7.9l-7.4 5.8a1 1 0 0 1-1.2 0L4 7.9v10.6c0 .3.2.5.5.5h15c.3 0 .5-.2.5-.5z"/></svg></span>
+<strong>E-mail</strong>
+<span>siwarbarsaoui@gmail.com</span>
+</a>
+
+<a class="card ct reveal" href="https://www.linkedin.com/in/barsaoui-siwar" target="_blank" rel="noopener noreferrer">
+<span class="ci"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.75 9.75h3.8v1.54h.05c.53-1 1.82-2.05 3.75-2.05 4 0 4.75 2.63 4.75 6.05V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.32-1.96 2.69V21h-4z"/></svg></span>
+<strong>LinkedIn</strong>
+<span>linkedin.com/in/barsaoui-siwar</span>
+</a>
+
+<a class="card ct reveal" href="tel:+21656587009">
+<span class="ci"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span>
+<strong>Téléphone</strong>
+<span>+216 56 587 009</span>
+</a>
+
+</div>
+
+<div class="form-wrap reveal">
+<form class="card cform" id="cform" novalidate>
+<h3>Envoyer un message</h3>
+
+<div class="row">
+<div class="fg">
+<label for="fname">Nom</label>
+<input id="fname" type="text" autocomplete="name" placeholder="Votre nom" required aria-describedby="fnameErr">
+<small class="err" id="fnameErr"></small>
+</div>
+
+<div class="fg">
+<label for="femail">E-mail</label>
+<input id="femail" type="email" autocomplete="email" placeholder="nom@exemple.com" required aria-describedby="femailErr">
+<small class="err" id="femailErr"></small>
+</div>
+</div>
+
+<div class="fg">
+<label for="fmsg">Message</label>
+<textarea id="fmsg" rows="5" placeholder="Écrivez votre message ici…" required aria-describedby="fmsgErr"></textarea>
+<small class="err" id="fmsgErr"></small>
+</div>
+
+<input type="text" id="fhp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button type="submit" class="btn btn-p" id="sendBtn">Envoyer le message</button>
+<p class="fstatus" id="formStatus" role="status" aria-live="polite"></p>
+</form>
+</div>
+</div>
+</section>
+
+</main>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-labelledby="lbCap" hidden>
+<div class="lb-bg" id="lbBg"></div>
+<div class="lb-d">
+<button class="lb-x" id="lbX" aria-label="Fermer">&times;</button>
+<img src="" alt="" id="lbImg">
+<p class="lb-cap" id="lbCap"></p>
+</div>
+</div>
+
+<footer>
+<div class="container f-in">
+<span>© 2026 Siwar Barsaoui — Business Computing | E-Business, ESSECT.</span>
+<a href="#top">Haut de page ↑</a>
+</div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
