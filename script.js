@@ -341,11 +341,15 @@ function syncThemeLabel() {
   tl.textContent = root.dataset.theme === "dark" ? tText("theme_light") : tText("theme_dark");
 }
 function setTheme(t) {
-  root.dataset.theme = t;
+  const safeTheme = t === "dark" ? "dark" : "light";
+  root.dataset.theme = safeTheme;
+  localStorage.setItem("portfolio_theme", safeTheme);
   syncThemeLabel();
 }
-tb.addEventListener("click", () => setTheme(root.dataset.theme === "dark" ? "light" : "dark"));
-setTheme("light");
+if (tb) {
+  tb.addEventListener("click", () => setTheme(root.dataset.theme === "dark" ? "light" : "dark"));
+}
+setTheme(localStorage.getItem("portfolio_theme") || "light");
 
 const LANG_ORDER = ["fr", "en", "ar"];
 const langBtns = document.querySelectorAll(".lang-opt");
@@ -386,15 +390,29 @@ langBtns.forEach((btn) => {
 });
 
 const nt = document.getElementById("navToggle"), nav = document.getElementById("mainNav");
-nt.addEventListener("click", () => { nav.classList.toggle("open"); nt.setAttribute("aria-expanded", nav.classList.contains("open")); });
-nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => { nav.classList.remove("open"); nt.setAttribute("aria-expanded", "false"); }));
+if (nt && nav) {
+  nt.addEventListener("click", () => {
+    nav.classList.toggle("open");
+    nt.setAttribute("aria-expanded", nav.classList.contains("open"));
+  });
+  nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
+    nav.classList.remove("open");
+    nt.setAttribute("aria-expanded", "false");
+  }));
+}
 
 /* Images absentes (photo, certificats) : placeholder avec le nom du fichier attendu */
-document.querySelectorAll("img:not(#lbImg)").forEach(i => i.addEventListener("error", () => { const d = document.createElement("div"); d.className = "missing"; d.textContent = i.getAttribute("src"); i.replaceWith(d); }));
+document.querySelectorAll("img:not(#lbImg)").forEach(i => i.addEventListener("error", () => {
+  const d = document.createElement("div");
+  d.className = "missing";
+  d.textContent = i.getAttribute("src");
+  i.replaceWith(d);
+}));
 
 const lb = document.getElementById("lb"), li = document.getElementById("lbImg"), lc = document.getElementById("lbCap");
-const close = () => { lb.hidden = true; document.body.style.overflow = ""; };
+const close = () => { if (!lb) return; lb.hidden = true; document.body.style.overflow = ""; };
 document.querySelectorAll(".cert").forEach(c => c.addEventListener("click", () => {
+  if (!lb || !li || !lc) return;
   const imgEl = c.querySelector("img");
   li.src = (imgEl && imgEl.currentSrc) || c.dataset.src;
   li.alt = c.dataset.t;
@@ -402,8 +420,10 @@ document.querySelectorAll(".cert").forEach(c => c.addEventListener("click", () =
   lb.hidden = false;
   document.body.style.overflow = "hidden";
 }));
-document.getElementById("lbX").addEventListener("click", close); document.getElementById("lbBg").addEventListener("click", close);
-document.addEventListener("keydown", e => { if (e.key === "Escape" && !lb.hidden) close(); });
+const lbX = document.getElementById("lbX"), lbBg = document.getElementById("lbBg");
+if (lbX) lbX.addEventListener("click", close);
+if (lbBg) lbBg.addEventListener("click", close);
+document.addEventListener("keydown", e => { if (e.key === "Escape" && lb && !lb.hidden) close(); });
 
 const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add("on"); io.unobserve(x.target); } }), { threshold: .1 });
 document.querySelectorAll(".reveal").forEach(e => io.observe(e));
@@ -426,14 +446,21 @@ document.querySelectorAll(".reveal").forEach(e => io.observe(e));
 &lt;/<span class='t'>section</span>&gt;`]
   };
   const code = document.getElementById('ideCode'), file = document.getElementById('ideFile'), tabs = document.querySelectorAll('.ide-tabs button'), body = document.querySelector('.ide-body');
-  function show(k) { code.innerHTML = SN[k][1]; file.textContent = SN[k][0]; tabs.forEach(b => b.classList.toggle('on', b.dataset.k === k)); body.style.animation = 'none'; void body.offsetWidth; body.style.animation = ''; }
-  tabs.forEach(b => b.addEventListener('click', () => show(b.dataset.k))); show('cs');
+  function show(k) {
+    const key = Object.prototype.hasOwnProperty.call(SN, k) ? k : 'cs';
+    if (code) code.innerHTML = SN[key][1];
+    if (file) file.textContent = SN[key][0];
+    tabs.forEach(b => b.classList.toggle('on', b.dataset.k === key));
+    if (body) { body.style.animation = 'none'; void body.offsetWidth; body.style.animation = ''; }
+  }
+  tabs.forEach(b => b.addEventListener('click', () => show(b.dataset.k)));
+  show('cs');
   document.addEventListener('pointermove', e => { const c = e.target.closest && e.target.closest('.card'); if (c) { const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); } });
   const links = [...document.querySelectorAll('nav a')];
   const so = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) links.forEach(a => a.classList.toggle('act', a.getAttribute('href') === '#' + x.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
   document.querySelectorAll('main section[id]').forEach(s => so.observe(s));
   const prog = document.getElementById('prog');
-  addEventListener('scroll', () => { const h = document.documentElement; prog.style.width = (scrollY / Math.max(1, h.scrollHeight - innerHeight) * 100) + '%'; }, { passive: true });
+  addEventListener('scroll', () => { if (!prog) return; const h = document.documentElement; prog.style.width = (scrollY / Math.max(1, h.scrollHeight - innerHeight) * 100) + '%'; }, { passive: true });
 })();
 
 /* Formulaire de contact : validation + envoi */
@@ -441,6 +468,7 @@ document.querySelectorAll(".reveal").forEach(e => io.observe(e));
   const FORM_ENDPOINT = '';
   const TO = 'siwarbarsaoui@gmail.com';
   const f = document.getElementById('cform'), st = document.getElementById('formStatus'), btn = document.getElementById('sendBtn');
+  if (!f || !st || !btn) return;
   const $ = id => document.getElementById(id);
   function err(id, m) { const el = $(id); el.setAttribute('aria-invalid', m ? 'true' : 'false'); $(id + 'Err').textContent = m || ''; return !m; }
   ['fname', 'femail', 'fmsg'].forEach(id => $(id).addEventListener('input', () => err(id, '')));
@@ -470,7 +498,8 @@ document.querySelectorAll(".reveal").forEach(e => io.observe(e));
 
 /* Fond anime : noeuds, symboles de code, mini-graphiques, lignes de donnees (canvas leger, en pause hors ecran) */
 (function () {
-  const cv = document.getElementById('bg'), cx = cv.getContext('2d'), rm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const cv = document.getElementById('bg'), cx = cv && cv.getContext('2d'), rm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if (!cv || !cx) return;
   let W, H, nodes, glyphs, charts, last = 0, run = false, id = 0;
   const TOK = ['</>', '{ }', 'SELECT', 'FROM', 'JOIN', 'GROUP BY', 'WHERE', 'COUNT(*)', 'SUM()', '<div>', '<p>', 'color:', 'display:flex;', 'def f():', 'import pandas', 'print()', 'df.head()', '=>', '[ ]', '#', '01', '.csv', 'sql', 'py', 'html', 'css'];
   const R = (a, b) => a + Math.random() * (b - a);
