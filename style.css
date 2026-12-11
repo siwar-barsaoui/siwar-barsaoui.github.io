@@ -1,8 +1,9 @@
 :root{--bg:#faf7f2;--bg2:#f1ebe2;--card:#ffffff;--text:#1f1b24;--muted:#5f5a66;--dim:#8a8590;--accent:#8c2d42;--accent2:#b03d56;--beige:#a9855a;--chip:#f4ece4;--border:rgba(60,40,30,.14);--shadow:0 14px 36px rgba(60,40,30,.10);--head:rgba(250,247,242,.88);--code:#fbf6ee;--r:16px;--f-d:"Cormorant Garamond",Georgia,serif;--f-s:"Plus Jakarta Sans",system-ui,sans-serif;--f-m:"JetBrains Mono",monospace;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
 :root[data-theme=dark]{--bg:#0c0f17;--bg2:#131722;--card:#171c29;--text:#f5efe6;--muted:#b7b0a5;--dim:#88837c;--accent:#8c2d42;--accent2:#b03d56;--beige:#d8c3a5;--chip:#191e2c;--border:rgba(216,195,165,.16);--shadow:0 18px 45px rgba(0,0,0,.45);--head:rgba(12,15,23,.86);--code:#090c12;color-scheme:dark}
-html{scroll-behavior:smooth;scroll-padding-top:84px;background:var(--bg);max-width:100%;overflow-x:clip}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--text);font-family:var(--f-s);line-height:1.65;max-width:100%;overflow-x:clip;transition:background .3s,color .3s}
+html,body{width:100%;max-width:100%;overflow-x:hidden;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;background:var(--bg)}
+*,*::before,*::after{box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:var(--f-s);line-height:1.65;transition:background .3s,color .3s}
 img{max-width:100%;display:block}
 a{color:var(--accent);text-decoration:none;transition:color .25s}a:hover{color:var(--accent2)}
 a:focus-visible,button:focus-visible{outline:2px solid var(--accent2);outline-offset:3px}
@@ -26,8 +27,8 @@ nav a{position:relative;font-size:.88rem;font-weight:500;color:var(--muted)}nav 
 .hero-grid{display:grid;grid-template-columns:1fr;gap:30px;justify-items:center;text-align:center;width:100%}.hero-grid>.reveal{width:100%;max-width:100%}.hero-grid>.reveal:nth-child(2){order:-1;width:100%}
 .badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:var(--card);border:1px solid var(--border);margin-bottom:20px}
 .badge i{width:8px;height:8px;border-radius:50%;background:var(--accent2)}
-.hero h1{font-family:var(--f-d);font-size:clamp(3rem,8vw,5rem);font-weight:700;line-height:1.05;margin-bottom:10px;letter-spacing:.01em}.slogan{font-family:var(--f-d);font-style:italic;font-size:clamp(1.25rem,2.6vw,1.65rem);line-height:1.4;color:var(--text);max-width:720px;margin:0 auto 14px}
-.role{font-size:1.2rem;font-weight:600;color:var(--accent);margin-bottom:16px}
+.hero h1{font-family:var(--f-d);font-size:clamp(2.5rem,8vw,5rem);font-weight:700;line-height:1.05;margin-bottom:10px;letter-spacing:.01em}.slogan{font-family:var(--f-d);font-style:italic;font-size:clamp(1.1rem,2.6vw,1.65rem);line-height:1.4;color:var(--text);max-width:720px;margin:0 auto 14px}
+.role{font-size:1.15rem;font-weight:600;color:var(--accent);margin-bottom:16px}
 .intro{color:var(--muted);max-width:600px;margin:0 auto 26px}
 .actions{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-bottom:18px}
 .quick{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
@@ -165,6 +166,11 @@ nav.open{display:flex}
 .container{padding:0 16px}
 .section{padding:56px 0}
 .hero{padding:32px 0 48px}
+.hero h1{font-size:clamp(2.1rem,8.5vw,3rem);word-break:break-word}
+.role{font-size:1rem}
+.slogan{font-size:1.05rem}
+.actions{flex-direction:column;align-items:stretch}
+.btn{width:100%}
 .portrait{max-width:100%;padding:12px}
 .frame{height:300px}
 .fchip-1,.fchip-3{left:8px}
